@@ -27,8 +27,6 @@ from app.schemas import (
 
 from app.services import extract_document_fields, convert_document,fill_template_fields
 
-#from app.agents import agent, get_daate
-
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
 def _check_is_markdown_file(filename: str, filetype: str) -> bool:
@@ -97,9 +95,6 @@ async def list_md_documents(include_content: bool = Query(False)) -> AnotherFile
     """List markdown Files, optionally including their content.
     For templates as 'processed_data' should be queried per file
     """
-
-    #result = await get_daate() ##yeee ..borks when llm not running
-    #print("Weee...agent?",result)
     
     docs = db.get_md_files()
 
@@ -114,7 +109,7 @@ async def list_md_documents(include_content: bool = Query(False)) -> AnotherFile
     # >>yup! gotta check that not None!! >>lool same the for loop below...
     # umm prolly will bork here again when using empty list? >>nope works fine
     docs.sort(key=lambda item: item.get("updated_at", ""), reverse=True) if docs else print("\n OOPS no md files")
-#MarkdownFileSummary
+    
     summaries = [
         AnotherFileSummary( 
             document_id=doc["document_id"],

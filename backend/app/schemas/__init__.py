@@ -26,11 +26,11 @@ from app.schemas.models import (
     GenerateTemplateRequest,
 )
 
-#from app.schemas.vera_models import (
-#    Conversation,
-#    Lead,
-#    Sequence
-#)
+from app.schemas.vera import (
+    Conversation,
+    Lead,
+    Sequence
+)
 
 __all__ = [
     "DocumentUploadResponse",
@@ -56,7 +56,7 @@ __all__ = [
     "AnswerInput",
     "DocumentFileUpdate",
     "GenerateTemplateRequest",
-    #"Conversation",
-    #"Lead",
-    #"Sequence"
+    "Conversation",
+    "Lead",
+    "Sequence"
 ]

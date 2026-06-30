@@ -12,8 +12,7 @@ from app import __version__
 from app.config import settings
 from app.database import db
 from app.pdf import close_pdf_renderer, init_pdf_renderer
-from app.routers import config_router, health_router, documents_router
-##, conversations_router
+from app.routers import config_router, health_router, documents_router, conversations_router
 
 
 @asynccontextmanager
@@ -58,7 +57,7 @@ app.include_router(health_router, prefix="/api/v1")
 app.include_router(config_router, prefix="/api/v1")
 #app.include_router(enrichment_router, prefix="/api/v1")
 app.include_router(documents_router, prefix="/api/v1")
-#app.include_router(conversations_router, prefix="/api/v1")
+app.include_router(conversations_router, prefix="/api/v1")
 
 
 @app.get("/")
